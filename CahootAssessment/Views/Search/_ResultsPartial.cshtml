@@ -1,0 +1,85 @@
+﻿@model CahootAssessment.ViewModels.SearchPageViewModel
+
+@if (Model.Results == null || !Model.Results.Any())
+{
+    <p class="no-results">No results found for "<strong>@Model.Query</strong>" — try different keywords.</p>
+}
+else
+{
+    int from = (Model.CurrentPage - 1) * Model.PageSize + 1;
+    int to = Math.Min(Model.CurrentPage * Model.PageSize, Model.TotalResults);
+
+    <span id="result-total" data-count="@Model.TotalResults" style="display:none"></span>
+
+    <p class="result-count">
+        Showing @from–@to of @Model.TotalResults results for "<strong>@Model.Query</strong>"
+    </p>
+
+    @foreach (var r in Model.Results)
+    {
+        <div class="result-card">
+            <div class="result-stats">
+                <div class="stat-pill highlight">
+                    <span class="stat-num">@r.Score</span>
+                    <span class="stat-label">Score</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-num">@r.AnswerCount</span>
+                    <span class="stat-label">Answers</span>
+                </div>
+            </div>
+
+            <div class="result-body">
+                @if (r.PostTypeId == 2)
+                {
+                    <span>
+                        Answer to
+                    </span>
+                }
+                
+                <a class="result-title"
+                   href="https://stackoverflow.com/questions/@r.Id"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                >
+                   @r.Title
+                </a>
+
+                <p class="result-excerpt">@r.Excerpt</p>
+
+                <div class="result-meta">
+                    <span class="meta-author">
+                        @(r.PostTypeId == 2 ? "answered by" : "asked by") @r.OwnerDisplayName
+                    </span>
+                    <span class="meta-dot">·</span>
+                    <span class="meta-rep">@r.OwnerReputation.ToString("N0") rep</span>
+                    @if (r.BadgeCount > 0)
+                    {
+                        <span class="meta-badge">🏅 @r.BadgeCount badges</span>
+                    }
+                    <span class="meta-dot">·</span>
+                    <span>@r.CreationDate.ToString("MMM d, yyyy")</span>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="pagination">
+        @if (Model.CurrentPage > 1)
+        {
+            <button onclick="goToPage(@(Model.CurrentPage - 1))">← Prev</button>
+        }
+        @for (int i = Math.Max(1, Model.CurrentPage - 2); i <= Math.Min(Model.TotalPages, Model.CurrentPage + 2); i++)
+        {
+            var pg = i;
+            <button class="@(pg == Model.CurrentPage ? "active" : "")"
+                    onclick="goToPage(@pg)">
+                @pg
+            </button>
+        }
+        @if (Model.CurrentPage < Model.TotalPages)
+        {
+            <button onclick="goToPage(@(Model.CurrentPage + 1))">Next →</button>
+        }
+    </div>
+}

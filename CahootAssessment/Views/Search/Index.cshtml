@@ -1,0 +1,128 @@
+﻿@model CahootAssessment.ViewModels.SearchPageViewModel
+@{
+    ViewData["Title"] = "Search";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/search.css" />
+
+<div class="search-hero" id="hero">
+    <p class="hero-logo">Stack Overflow Archive</p>
+    <h1 class="hero-title">Find your<br><span>answer.</span></h1>
+    <div class="search-bar">
+        <input type="text" id="searchInput"
+               placeholder="Search questions and answers…"
+               value="@Model.Query" autocomplete="off" />
+        <button id="notif-btn" class="notif-btn" title="Click to enable notifications">🔔</button>
+        <button class="search-btn" onclick="doSearch(1)">Search</button>
+    </div>
+</div>
+
+<div class="main-content">
+    <div id="loading">
+        <div class="spinner"></div>
+        <p>Searching…</p>
+    </div>
+    <div id="results-container"></div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentQuery = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Query ?? ""));
+
+        document.getElementById('searchInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') doSearch(1);
+        });
+
+        if (currentQuery) doSearch(1, currentQuery);
+
+        async function doSearch(page, query) {
+            query = query ?? document.getElementById('searchInput').value.trim();
+            if (!query) return;
+
+            currentQuery = query;
+
+            document.getElementById('hero').classList.add('compact');
+            document.querySelector('.hero-title').style.display = 'none';
+            document.querySelector('.hero-logo').style.display = 'none';
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results-container').innerHTML = '';
+
+            const res = await fetch(`/Search/Results?q=${encodeURIComponent(query)}&page=${page}`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            const html = await res.text();
+
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('results-container').innerHTML = html;
+
+            const totalEl = document.getElementById('result-total');
+            const count = totalEl ? parseInt(totalEl.dataset.count) : 0;
+            notifySearchComplete(query, count);
+        }
+
+        function goToPage(page) {
+            doSearch(page, currentQuery);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const bellBtn = document.getElementById('notif-btn');
+
+        function updateBellState() {
+            if (!('Notification' in window)) {
+                bellBtn.style.display = 'none';
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                bellBtn.innerHTML = '🔔';
+                bellBtn.title = 'Notifications on';
+                bellBtn.classList.add('notif-on');
+                bellBtn.classList.remove('notif-off');
+            } else if (Notification.permission === 'denied') {
+                bellBtn.innerHTML = '🔕';
+                bellBtn.title = 'Notifications blocked — allow in browser site settings';
+                bellBtn.classList.add('notif-off');
+                bellBtn.classList.remove('notif-on');
+            } else {
+                bellBtn.innerHTML = '🔔';
+                bellBtn.title = 'Click to enable search notifications';
+                bellBtn.classList.remove('notif-on', 'notif-off');
+            }
+        }
+
+        bellBtn.addEventListener('click', async () => {
+            if (Notification.permission === 'denied') {
+                alert('Notifications are blocked. Click the 🔒 in the address bar → Site settings → Notifications → Allow.');
+                return;
+            }
+            if (Notification.permission === 'default') {
+                const result = await Notification.requestPermission();
+                if (result === 'granted') {
+                    new Notification('Notifications enabled ✓', {
+                        body: 'You will be notified when search results load.',
+                        icon: '/favicon.ico'
+                    });
+                }
+            }
+            updateBellState();
+        });
+
+        updateBellState();
+
+        function notifySearchComplete(query, resultCount) {
+            if (!('Notification' in window)) return;
+            if (Notification.permission !== 'granted') return;
+            new Notification('Search complete', {
+                body: resultCount > 0
+                    ? `Found ${resultCount} results for "${query}"`
+                    : `No results found for "${query}"`,
+                icon: '/favicon.ico'
+            });
+        }
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+}

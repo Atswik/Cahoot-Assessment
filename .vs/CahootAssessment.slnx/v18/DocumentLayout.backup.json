@@ -1,0 +1,85 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|d:\\cahoot_test_material\\cahootassessment\\cahootassessment\\views\\search\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|solutionrelative:cahootassessment\\views\\search\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|d:\\cahoot_test_material\\cahootassessment\\cahootassessment\\services\\searchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|solutionrelative:cahootassessment\\services\\searchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|d:\\cahoot_test_material\\cahootassessment\\cahootassessment\\views\\search\\_resultspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|solutionrelative:cahootassessment\\views\\search\\_resultspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|d:\\cahoot_test_material\\cahootassessment\\cahootassessment\\wwwroot\\css\\search.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{FE1C33CA-E0E6-16DE-CC47-844EBDF68B03}|CahootAssessment\\CahootAssessment.csproj|solutionrelative:cahootassessment\\wwwroot\\css\\search.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SearchService.cs",
+              "DocumentMoniker": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\Services\\SearchService.cs",
+              "RelativeDocumentMoniker": "CahootAssessment\\Services\\SearchService.cs",
+              "ToolTip": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\Services\\SearchService.cs",
+              "RelativeToolTip": "CahootAssessment\\Services\\SearchService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T22:30:30.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_ResultsPartial.cshtml",
+              "DocumentMoniker": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\Views\\Search\\_ResultsPartial.cshtml",
+              "RelativeDocumentMoniker": "CahootAssessment\\Views\\Search\\_ResultsPartial.cshtml",
+              "ToolTip": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\Views\\Search\\_ResultsPartial.cshtml",
+              "RelativeToolTip": "CahootAssessment\\Views\\Search\\_ResultsPartial.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACsAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T21:41:03.951Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "search.css",
+              "DocumentMoniker": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\wwwroot\\css\\search.css",
+              "RelativeDocumentMoniker": "CahootAssessment\\wwwroot\\css\\search.css",
+              "ToolTip": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\wwwroot\\css\\search.css",
+              "RelativeToolTip": "CahootAssessment\\wwwroot\\css\\search.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-14T21:22:40.946Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\Views\\Search\\Index.cshtml",
+              "RelativeDocumentMoniker": "CahootAssessment\\Views\\Search\\Index.cshtml",
+              "ToolTip": "D:\\CAHOOT_TEST_MATERIAL\\CahootAssessment\\CahootAssessment\\Views\\Search\\Index.cshtml",
+              "RelativeToolTip": "CahootAssessment\\Views\\Search\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T21:14:20.102Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
